@@ -1,0 +1,37 @@
+BHK2 CHESS SERVER - RENDER SETUP
+
+FILES
+- server.js: Node.js + Socket.IO matchmaking and chess server.
+- package.json: dependencies and start command.
+- .node-version: requests Node.js 22.
+
+GITHUB
+1. Create a NEW repository for the server, for example: bhk2-chess-server.
+2. Upload all three files from this ZIP to the repository ROOT (not inside another folder).
+3. Commit the files.
+
+RENDER
+1. Open https://render.com/ and sign in with GitHub.
+2. Choose New -> Web Service.
+3. Connect the NEW bhk2-chess-server repository.
+4. Set:
+   Name: bhk2-chess-server
+   Language: Node
+   Branch: main
+   Root Directory: leave blank
+   Build Command: npm install
+   Start Command: npm start
+   Instance Type: Free (if available)
+5. Under Advanced -> Environment Variables, add:
+   Key: CLIENT_ORIGIN
+   Value: https://YOUR-WEBSITE-DOMAIN
+   Replace the example with the exact public URL of the BHK2 Mambo website.
+6. Click Create Web Service / Deploy.
+7. When deploy succeeds, open the service URL. It should show JSON with status "online".
+
+IMPORTANT
+- Do not upload this server package over the existing website files. It belongs in a separate GitHub repository.
+- This is the server only. The existing website still needs a small frontend connection update to connect to the Render URL and listen for the Socket.IO events.
+- This starter uses temporary guest names and keeps waiting queues and games in server memory. It does not create permanent accounts or save game history. A server restart clears active queues and games.
+- The server validates chess moves with chess.js. It supports two-player matchmaking, move updates, resigning, and disconnect notices.
+- No Firebase or Discord is required.
